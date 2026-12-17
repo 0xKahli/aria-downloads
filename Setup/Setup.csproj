@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AriaDownloader.Setup</RootNamespace>
+    <AssemblyName>AriaDownloadsSetup</AssemblyName>
+    <Product>Aria Downloads Setup</Product>
+    <AssemblyTitle>Aria Downloads Setup</AssemblyTitle>
+    <Company>Aria Downloads</Company>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>..\assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <!-- Payload produced by build-installer.ps1 -->
+    <PayloadPath>..\artifacts\payload.zip</PayloadPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\Shared\InstallInfo.cs" Link="Shared\InstallInfo.cs" />
+    <Resource Include="..\assets\app.png" Link="app.png" />
+    <EmbeddedResource Include="$(PayloadPath)" LogicalName="payload.zip" Condition="Exists('$(PayloadPath)')" />
+  </ItemGroup>
+
+</Project>
